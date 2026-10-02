@@ -26,3 +26,28 @@ for line in file_reader:
  #This is simply to check if the dictionary was built
 file_reader.close()  # done reading the CSV, so it closes the CSV file
 
+
+point_total = 0
+
+
+for criteria in criteria_dict:
+    print(criteria_dict[criteria].keys())
+    answer = input("What is your" +" "+ criteria + "? " + ":")
+    points = criteria_dict[criteria][answer]
+    if criteria == "class_year" and answer == "Senior":
+        graduating_answer = input("Are you about to graduate? (yes/no)")
+        if graduating_answer.lower() == "yes":
+            points = 0
+    point_total += points 
+
+
+
+
+completed_credits = input("How many credits have you completed so far?: ")
+equation_points = int(completed_credits) / 30
+point_total += equation_points
+
+
+
+print("You have", str(round(point_total)), "housing points")
+
