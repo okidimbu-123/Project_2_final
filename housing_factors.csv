@@ -21,3 +21,6 @@ accommodation_need,none,0
 accommodation_need,minor,1
 accommodation_need,moderate,2
 accommodation_need,significant,3
+housing_history,never,2
+housing_history,one_semester,1
+housing_history,multiple_semesters,0
