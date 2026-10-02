@@ -17,3 +17,7 @@ first_gen_student,yes,1
 employment_hours,none,0
 employment_hours,part-time,1
 employment_hours,full-time,2
+accommodation_need,none,0
+accommodation_need,minor,1
+accommodation_need,moderate,2
+accommodation_need,significant,3
