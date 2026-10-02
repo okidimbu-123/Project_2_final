@@ -51,7 +51,12 @@ for criteria in criteria_dict:
         #instea of the normal point value for seniors
         if graduating_answer.lower() == "yes":
             points = 0
+    if criteria == "accommodation_need" and answer == "significant":
+        urgent_answer = input("Do you need placement before the general housing deadline? (yes/no)")
+        if urgent_answer.lower() == "yes":
+            points += 2  # extra priority boost for urgent cases
     point_total += points 
+    
 
 
 
