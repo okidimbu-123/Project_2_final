@@ -1,0 +1,41 @@
+When working on this project i did run into a few bugs and errors. Below i shared the issue i ran into and how i resolved them.
+
+Quick note about my process: During this project, I noticed that I wasn't committing to GitHub as often as I should have.
+ After that, I made it a priority to commit more regularly and to document my changes as I made them. 
+ I also want to mention that before adding some new code, like the accommodation_need follow-up question, I sometimes copied the relevant part into a separate test file first. 
+ This way, I was able to try it out and debug it safely before including it in project2-final.py.
+
+
+Test 1: CSV header row disrupted the program
+    - My CSV file has a header row (factor, response, points) at the top, but my code was treating it like regular data. 
+    -When it tried to convert "points" into a number, Python gave a ValueError because "points" isn't a valid number. 
+    -I fixed this by adding next(file_reader) right after opening the file.
+    -This skips the first line before  reading the file.
+
+
+Test 2: input() crashed with a TypeError
+    I initially tried to provide two pieces of text to the input() function separately.
+    - This caused an error because Python's input() only accepts one argument.
+    - The error message indicated it expected at most one argument but received two.
+    - I fixed the issue by combining the two pieces into one string.
+    - I used string concatenation before passing it to input().
+
+Test 3: My point total was wrong
+    - After running the program, I noticed the total points at the end only showed the score from the last question.
+    - It was not adding up all the scores.
+    - I found that the line "point_total += points" was indented too far and was outside the for loop.
+    - This meant it only ran once after the loop finished.
+    - Moving it back inside the loop fixed the problem.
+    - Now, it adds up the points properly after each question.
+
+
+Test 4: Senior Graduation Question:
+
+This was a conditional question, so I tested all the possible answers to ensure it worked correctly:
+    - If a student answered "Senior" and "yes" to graduating, they received 0 points.
+    - If a student answered "Senior" and "no," they kept the regular senior points.
+    - If a student chose any other class year (Freshman, Sophomore, Junior), the follow-up question was skipped.
+
+Test 5: Testing the credits equation:
+-I tested this using 118 credits as an example. 118 divided by 30 comes out to 3.9333. 
+- After rounding (using the round function)the final total, it displayed as a clean whole number instead of a float. 
